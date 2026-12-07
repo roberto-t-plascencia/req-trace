@@ -20,4 +20,10 @@ def with_retry(
     - Re-raise the last exception after `attempts` failures.
     - Don't retry exceptions outside `retry_on`; let them raise at once.
     """
-    raise NotImplementedError("TODO: practice problem 5")
+    for i in range(attempts):
+        try:
+            return fn()                     # call the function and return its result
+        except retry_on:
+            if i == attempts - 1:
+                raise                        # last attempt: re-raise the same error
+            sleep(base_delay * 2**i)                     # wait base_delay * 2**i seconds
