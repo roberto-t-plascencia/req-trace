@@ -34,4 +34,9 @@ def format_report(report: dict) -> str:
     lines = [f"Coverage: {report['covered']}/{report['total']} ({report['coverage_pct']}%)"]
     lines.append("Untested: " + (", ".join(report["untested"]) or "none"))
     lines.append("Unknown references: " + (", ".join(report["unknown_refs"]) or "none"))
+    lines.append("")
+    lines.append("Requirement -> tests:")
+    for req_id, titles in report["matrix"].items():
+        flag = "  <- untested" if not titles else ""
+        lines.append(f"  {req_id}: {len(titles)} test(s){flag}")
     return "\n".join(lines)

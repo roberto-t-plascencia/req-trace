@@ -46,9 +46,17 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{req.id}  [{req.section}]  {req.text}")
         return 0
 
-    # TODO: "report"   -> coverage_report() + format_report()
-    # TODO: "diff"     -> diff_requirements(), print the result as JSON
-    # TODO: "generate" -> generate_test_cases() with claude_llm() for each requirement,
+    if args.command == "report":
+        from req_trace.trace import coverage_report, format_report
+        report = coverage_report(parse_file(args.spec), load_tests(args.tests))
+        print(format_report(report))                                  # the readable version of the report
+        return 0
+
+    if args.command == "diff":
+        from req_trace.trace import diff_requirements
+        result = diff_requirements(parse_file(args.old), parse_file(args.new))
+        print(json.dumps(result, indent=2))
+        return 0
     #                     wrapped in with_retry(); write all test cases to --out as JSON
     print(f"'{args.command}' is not implemented yet", file=sys.stderr)
     return 1
