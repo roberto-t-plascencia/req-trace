@@ -5,6 +5,7 @@ Run it with:  uvicorn req_trace.api:app --reload
 
 import hashlib
 import hmac
+import json
 import os
 
 from fastapi import FastAPI, HTTPException, Request
@@ -22,7 +23,7 @@ def compute_signature(secret: bytes, body: bytes) -> str:
 
     Hint: hmac.new(secret, body, hashlib.sha256).hexdigest()
     """
-    raise NotImplementedError("TODO")
+    return hmac.new(secret, body, hashlib.sha256).hexdigest()
 
 
 @app.get("/health")
@@ -40,4 +41,15 @@ async def spec_updated(request: Request):
     - Otherwise remember the id and return {"status": "accepted", "event_id": <id>}.
     - Stretch: parse the spec and recompute the coverage report.
     """
-    raise HTTPException(status_code=501, detail="TODO")
+    body = await request.body()                       # raw bytes, needed for the signature
+    signature = request.headers.get("X-Signature", "")
+
+    if not hmac.compare_digest(signature, compute_signature(get_secret(), body)):
+        raise HTTPException(status_code=401)          # unauthorized
+
+    event = json.loads(body)
+    event_id = event["id"]
+    if event_id in _seen_events:
+        return {"status": "duplicate"}
+    _seen_events.add(event_id)
+    return {"status": "accepted", "event_id": event_id}
