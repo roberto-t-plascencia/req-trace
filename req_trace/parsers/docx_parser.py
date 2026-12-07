@@ -4,14 +4,20 @@ from req_trace.models import Requirement
 
 
 def parse_docx(path: str) -> list[Requirement]:
-    """Return the requirements in a .docx file.
+    import re
+    import docx
+    from req_trace.parsers.text import REQ_LINE
 
-    - Paragraphs whose style name starts with "Heading" set the current section.
-      Strip any leading number: "1. Power" -> "Power".
-    - Other paragraphs that start with "REQ-" are requirements (same format as
-      the text parser).
-    - Bonus: also read requirements from tables, if a spec puts them there.
+    reqs = []
+    section = None
 
-    Hint: docx.Document(path).paragraphs, p.style.name, p.text
-    """
-    raise NotImplementedError("TODO")
+    for p in docx.Document(path).paragraphs:
+        if p.style.name.startswith("Heading"):
+            section = re.sub(r"^\s*\d+\.?\s*", "", p.text).strip()    # p.text is "1. Power"; you want "Power"
+            continue
+
+        m = REQ_LINE.match(p.text)
+        if m:
+            reqs.append(Requirement(id=m.group(1), text=m.group(2).strip(), section=section))
+
+    return reqs

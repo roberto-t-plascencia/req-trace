@@ -8,4 +8,12 @@ def parse_json(path: str) -> list[Requirement]:
 
         {"requirements": [{"id": "REQ-001", "section": "Power", "text": "..."}]}
     """
-    raise NotImplementedError("TODO")
+    import json
+
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)                          # load the file into a dict
+
+    return [
+        Requirement(id= item["id"], text=item["text"], section=item.get("section"))
+        for item in data["requirements"]
+    ]

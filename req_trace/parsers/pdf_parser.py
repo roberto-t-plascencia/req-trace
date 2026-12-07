@@ -4,11 +4,11 @@ from req_trace.models import Requirement
 
 
 def parse_pdf(path: str) -> list[Requirement]:
-    """Return the requirements in a .pdf file.
+    import pdfplumber
+    from req_trace.parsers.text import extract_requirements
 
-    Extract the text of every page, join the pages with blank lines, and hand
-    it to extract_requirements() from parsers/text.py.
+    with pdfplumber.open(path) as pdf:
+        pages = [page.extract_text() or "" for page in pdf.pages]
 
-    Hint: with pdfplumber.open(path) as pdf: page.extract_text() or ""
-    """
-    raise NotImplementedError("TODO")
+    text = "\n\n".join(pages)               # join the pages with a blank line between them ("\n\n")
+    return extract_requirements(text)

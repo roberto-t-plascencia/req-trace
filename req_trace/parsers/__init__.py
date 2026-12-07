@@ -6,13 +6,26 @@ from req_trace.models import Requirement
 
 
 def parse_file(path: str) -> list[Requirement]:
-    """Parse any supported spec file: .docx, .pdf, .xml, .json or .txt.
+    ext = Path(path).suffix.lower()        # ".PDF" -> ".pdf"
 
-    - Choose the parser from the file extension (case-insensitive).
-    - Raise ValueError for any other extension.
-    - Every Requirement returned should have `source` set to the file name.
+    if ext == ".json":
+        from req_trace.parsers.json_parser import parse_json
+        reqs = parse_json(path)
+    elif ext == ".txt":
+        from req_trace.parsers.text import extract_requirements
+        reqs = extract_requirements(Path(path).read_text(encoding="utf-8"))
+    elif ext == ".xml":
+        from req_trace.parsers.xml_parser import parse_xml
+        reqs = parse_xml(path)
+    elif ext == ".docx":
+        from req_trace.parsers.docx_parser import parse_docx
+        reqs = parse_docx(path)
+    elif ext == ".pdf":
+        from req_trace.parsers.pdf_parser import parse_pdf
+        reqs = parse_pdf(path)
+    else:
+        raise ValueError(f"Unsupported file extension: {ext}")  # the error type the docstring asks for, with a message
 
-    Import the parsers inside this function, so a missing package only
-    breaks the format that needs it.
-    """
-    raise NotImplementedError("TODO")
+    for r in reqs:
+         r.source = Path(path).name                    # just the file name, not the full path (hint: Path(path).name)
+    return reqs
