@@ -4,30 +4,34 @@ from req_trace.models import Requirement, TestCase
 
 
 def coverage_report(requirements: list[Requirement], tests: list[TestCase]) -> dict:
-    """Return a traceability report:
+    ids = {r.id for r in requirements}
+    matrix = {r.id: [] for r in sorted(requirements, key=lambda r: r.id)}
 
-        {
-          "total": 8,                          # number of requirements
-          "covered": 6,                        # requirements with at least one test
-          "coverage_pct": 75.0,                # rounded to 1 decimal; 0.0 if no requirements
-          "untested": ["REQ-006", ...],        # sorted
-          "unknown_refs": ["REQ-099"],         # req_ids in tests that match no requirement, sorted
-          "matrix": {"REQ-001": ["Title A", ...], ...}  # every requirement id -> test titles, sorted by id
-        }
-    """
-    raise NotImplementedError("TODO: practice problem 2")
+    for t in tests:
+        if t.req_id in matrix:
+            matrix[t.req_id].append(t.title)
+
+    untested = sorted(k for k, v in matrix.items() if not v)
+    unknown_refs = sorted({t.req_id for t in tests} - ids)
+    total = len(ids)
+    covered = total - len(untested)
+    pct = round(100 * covered / total, 1) if total else 0.0
+
+    return {"total": total, "covered": covered, "coverage_pct": pct,
+            "untested": untested, "unknown_refs": unknown_refs, "matrix": matrix}
 
 
 def diff_requirements(old: list[Requirement], new: list[Requirement]) -> dict:
-    """Compare two versions of a spec by requirement id.
-
-    Return {"added": [...], "removed": [...], "changed": [...]}, each sorted.
-    "changed" means the same id with different text.
-    Tests linked to changed or removed requirements need review.
-    """
-    raise NotImplementedError("TODO: practice problem 4")
+    o = {r.id: r.text for r in old}
+    n = {r.id: r.text for r in new}
+    added = sorted(n.keys() - o.keys())
+    removed = sorted(o.keys() - n.keys())
+    changed = sorted(k for k in o.keys() & n.keys() if o[k] != n[k])
+    return {"added": added, "removed": removed, "changed": changed}
 
 
 def format_report(report: dict) -> str:
-    """Return the coverage report as readable text for the terminal (any layout you like)."""
-    raise NotImplementedError("TODO")
+    lines = [f"Coverage: {report['covered']}/{report['total']} ({report['coverage_pct']}%)"]
+    lines.append("Untested: " + (", ".join(report["untested"]) or "none"))
+    lines.append("Unknown references: " + (", ".join(report["unknown_refs"]) or "none"))
+    return "\n".join(lines)
