@@ -1,0 +1,79 @@
+[
+  {
+    "req_id": "REQ-001",
+    "title": "Delivers 15 W to a compatible phone",
+    "steps": [
+      "Place a compatible phone on the pad",
+      "Measure delivered power for 5 minutes"
+    ],
+    "expected": "Delivered power reaches 15 W and stays within 5%"
+  },
+  {
+    "req_id": "REQ-001",
+    "title": "Limits power for a non-compatible device",
+    "steps": [
+      "Place a basic Qi device on the pad",
+      "Measure delivered power"
+    ],
+    "expected": "Power does not exceed the device's supported level"
+  },
+  {
+    "req_id": "REQ-002",
+    "title": "Standby power with no device",
+    "steps": [
+      "Remove all devices",
+      "Wait 60 seconds",
+      "Measure input power"
+    ],
+    "expected": "Input power is below 0.5 W"
+  },
+  {
+    "req_id": "REQ-003",
+    "title": "Stops charging when a coin is placed on the pad",
+    "steps": [
+      "Start charging a phone",
+      "Slide a coin between phone and pad",
+      "Time until power transfer stops"
+    ],
+    "expected": "Power transfer stops within 2 seconds"
+  },
+  {
+    "req_id": "REQ-004",
+    "title": "Surface temperature under continuous load",
+    "steps": [
+      "Set ambient to 25 °C",
+      "Charge at full power for 2 hours",
+      "Log surface temperature every minute"
+    ],
+    "expected": "Surface temperature never exceeds 41 °C"
+  },
+  {
+    "req_id": "REQ-006",
+    "title": "LED shows charging and fault states",
+    "steps": [
+      "Start charging",
+      "Observe LED",
+      "Trigger a fault",
+      "Observe LED"
+    ],
+    "expected": "Steady green while charging; blinking amber on fault"
+  },
+  {
+    "req_id": "REQ-007",
+    "title": "Firmware update over USB-C",
+    "steps": [
+      "Connect the pad to a computer over USB-C",
+      "Run the update tool",
+      "Reboot the pad"
+    ],
+    "expected": "Pad reports the new firmware version"
+  },
+  {
+    "req_id": "REQ-099",
+    "title": "Wireless audio pairing",
+    "steps": [
+      "Pair headphones"
+    ],
+    "expected": "Headphones pair"
+  }
+]

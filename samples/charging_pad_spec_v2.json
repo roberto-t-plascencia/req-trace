@@ -1,0 +1,47 @@
+{
+  "product": "WCP-100",
+  "note": "Fictional sample spec for the req-trace demo. Not based on any real product.",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "section": "Power",
+      "text": "The pad shall deliver up to 15 W to a compatible device."
+    },
+    {
+      "id": "REQ-002",
+      "section": "Power",
+      "text": "The pad shall enter standby and draw less than 0.5 W when no device is present."
+    },
+    {
+      "id": "REQ-003",
+      "section": "Safety",
+      "text": "The pad shall stop power transfer within 1 second when a foreign metal object is detected."
+    },
+    {
+      "id": "REQ-004",
+      "section": "Safety",
+      "text": "The pad surface temperature shall not exceed 41 °C during continuous charging at 25 °C ambient."
+    },
+    {
+      "id": "REQ-005",
+      "section": "Safety",
+      "text": "The pad shall reduce output power when its internal temperature exceeds 60 °C."
+    },
+    {
+      "id": "REQ-006",
+      "section": "User Interface",
+      "text": "The pad shall show a steady green LED while charging and a blinking amber LED on a fault."
+    },
+    {
+      "id": "REQ-007",
+      "section": "Maintenance",
+      "text": "The pad shall support firmware updates over USB-C."
+    },
+    {
+      "id": "REQ-009",
+      "section": "Maintenance",
+      "text": "The pad shall report its firmware version over USB-C."
+    }
+  ],
+  "version": "2.0"
+}

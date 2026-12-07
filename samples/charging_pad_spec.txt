@@ -1,0 +1,22 @@
+Wireless Charging Pad WCP-100 - Requirements Specification
+Fictional sample spec for the req-trace demo. Not based on any real product.
+
+1. Power
+REQ-001: The pad shall deliver up to 15 W to a compatible device.
+REQ-002: The pad shall enter standby and draw less than 0.5 W when no device is present.
+
+2. Safety
+REQ-003: The pad shall stop power transfer within 2 seconds when a foreign metal object is detected.
+REQ-004: The pad surface temperature shall not exceed 41 °C
+    during continuous charging at 25 °C ambient.
+REQ-005: The pad shall reduce output power when its internal temperature exceeds 60 °C.
+
+3. User Interface
+REQ-006: The pad shall show a steady green LED while charging and a blinking amber LED on a fault.
+
+4. Maintenance
+REQ-007: The pad shall support firmware updates over USB-C.
+REQ-008: The pad shall store the last 50 fault codes in non-volatile memory.
+
+Note: fault codes are defined in a separate document.
+
